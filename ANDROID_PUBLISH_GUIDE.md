@@ -12,6 +12,7 @@
 - ✅ アプリUI実装
 - ✅ EAS Build設定（eas.json）
 - ✅ Expoアカウント作成
+- ✅ パッケージ名: `com.sukabou.quicktranslate`
 
 ---
 
