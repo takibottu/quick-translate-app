@@ -33,7 +33,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#0f0f1a"
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "extra": {
       "eas": {

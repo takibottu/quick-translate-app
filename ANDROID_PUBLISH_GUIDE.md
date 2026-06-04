@@ -1,146 +1,72 @@
-# Quick Translate Android アプリ公開ガイド
+# Quick Translate Android Publishing Guide
 
-## 📋 概要
+This guide outlines a generic Expo / EAS workflow for preparing an Android build. It intentionally avoids local machine paths, account identifiers, tokens, keystores, service account files, and Google Play credentials.
 
-このガイドでは、Quick TranslateアプリをGoogle Playストアに公開するまでの手順を説明します。
+## Prerequisites
 
----
+- Node.js and npm installed.
+- Project dependencies installed with `npm install`.
+- An Expo account for EAS Build.
+- A Google Play Console developer account if you plan to publish on Google Play.
 
-## 🔧 事前準備（完了済み）
-
-- ✅ Expoプロジェクト作成
-- ✅ アプリUI実装
-- ✅ EAS Build設定（eas.json）
-- ✅ Expoアカウント作成
-- ✅ パッケージ名: `com.sukabou.quicktranslate`
-
----
-
-## 📱 Step 1: EAS CLIでログイン
-
-ターミナルで以下を実行：
+## Sign In To EAS
 
 ```bash
-cd c:\Users\takib\Dropbox\taki_taki\Antigravity_maiking\quick-translate-app
 npx eas-cli login
 ```
 
-- メールアドレスまたはユーザー名を入力
-- パスワードを入力
+Do not commit Expo tokens, passwords, or account-specific credentials.
 
----
+## Configure The Expo Project
 
-## 📦 Step 2: プロジェクトをExpoに登録
+If this repository is forked or reused as a template, initialize it under your own Expo account:
 
 ```bash
 npx eas-cli init
 ```
 
-- プロジェクト名を確認して`Y`を入力
-- これでExpoダッシュボードにプロジェクトが登録されます
+Review `app.json` before publishing. Update app name, package identifiers, icons, and store metadata for your own app.
 
----
+## Build Android Artifacts
 
-## 🔨 Step 3: Androidアプリをビルド
-
-### テスト用APKをビルド（開発者向け）
+Preview APK:
 
 ```bash
 npx eas-cli build --platform android --profile preview
 ```
 
-- ビルドには5〜15分かかります
-- 完了するとダウンロードURLが表示されます
-- APKファイルをダウンロードしてAndroidスマホにインストール可能
-
-### 本番用AABをビルド（Google Play用）
+Production AAB:
 
 ```bash
 npx eas-cli build --platform android --profile production
 ```
 
----
+Never commit generated APK or AAB files.
 
-## 🏪 Step 4: Google Play Console登録
+## Google Play Submission Checklist
 
-1. https://play.google.com/console にアクセス
-2. **開発者アカウント作成**（$25の一回払い）
-3. 必要な情報を入力：
-   - 開発者名
-   - メールアドレス
-   - 電話番号
-   - 支払い情報
+Before submitting, prepare:
 
----
+- App name and descriptions.
+- App icon and feature graphic.
+- Screenshots that you own or are allowed to publish.
+- Privacy policy if required by your app behavior.
+- Release notes.
+- Content rating and data safety answers.
 
-## 📤 Step 5: アプリをGoogle Playに提出
+## Files That Must Stay Private
 
-### 5.1 新しいアプリを作成
-1. Google Play Consoleで「アプリを作成」
-2. アプリ名：`Quick Translate`
-3. デフォルト言語：日本語
-4. アプリまたはゲーム：アプリ
-5. 無料または有料：無料
+Do not commit:
 
-### 5.2 ストア掲載情報を設定
-- **アプリ名**: Quick Translate
-- **短い説明**: 外国語を日本語に翻訳し、返信を簡単に作成
-- **詳しい説明**: アプリの機能を詳しく説明
-- **スクリーンショット**: アプリ画面のスクリーンショット（必須）
-- **アイコン**: 512x512のアプリアイコン
+- `.env` files containing secrets.
+- Android keystores or signing keys.
+- Google Play service account JSON files.
+- Expo access tokens.
+- Firebase, analytics, crash reporting, or API credentials.
+- Generated APK, AAB, or native build output.
 
-### 5.3 AABファイルをアップロード
-1. 「リリース」→「本番環境」→「新しいリリースを作成」
-2. ビルドしたAABファイルをアップロード
-3. リリースノートを入力
-4. 審査に提出
+## Useful Links
 
----
-
-## ⏱ 審査期間
-
-- 初回審査：通常1〜7日
-- 更新審査：通常数時間〜1日
-
----
-
-## 📁 プロジェクト構成
-
-```
-quick-translate-app/
-├── App.tsx          # メインアプリコンポーネント
-├── index.js         # エントリーポイント
-├── app.json         # Expo設定
-├── eas.json         # EAS Build設定
-├── package.json     # 依存関係
-└── assets/
-    └── images/
-        └── icon.png # アプリアイコン
-```
-
----
-
-## 🔗 関連リンク
-
-- Expo Dashboard: https://expo.dev
+- Expo: https://expo.dev
+- EAS Build: https://docs.expo.dev/build/introduction/
 - Google Play Console: https://play.google.com/console
-- EAS Build ドキュメント: https://docs.expo.dev/build/introduction/
-
----
-
-## ❓ トラブルシューティング
-
-### ビルドエラーが発生した場合
-```bash
-npx eas-cli build --platform android --profile preview --clear-cache
-```
-
-### ログイン状態を確認
-```bash
-npx eas-cli whoami
-```
-
-### ログアウト
-```bash
-npx eas-cli logout
-```

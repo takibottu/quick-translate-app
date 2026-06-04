@@ -1,50 +1,83 @@
-# Welcome to your Expo app 👋
+# Quick Translate App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Quick Translate is a small Expo / React Native application for learning practical mobile app development. It demonstrates a focused translation workflow with clipboard support, simple language detection, loading states, and a mobile-first interface.
 
-## Get started
+This repository is intended as an approachable open-source starter for beginners and non-specialist engineers who want to study how a working Expo app is structured.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- Paste text from the clipboard and translate it to Japanese.
+- Write a Japanese reply and translate it to English or Simplified Chinese.
+- Copy translated text back to the clipboard.
+- Use a compact `App.tsx` entry point that is easy to inspect and modify.
+- Build with Expo, React Native, TypeScript, and Expo libraries.
 
-2. Start the app
+## Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+- Expo SDK 54
+- React 19
+- React Native 0.81
+- TypeScript
+- Expo Clipboard
 
-In the output, you'll find options to open the app in a
+## Requirements
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js
+- npm
+- Expo-compatible development environment
+- Expo Go, Android emulator, iOS simulator, or a browser for web testing
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Getting Started
 
-## Get a fresh project
-
-When you're ready, run:
+Install dependencies:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Start the Expo development server:
 
-## Learn more
+```bash
+npm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Then open the app with Expo Go, an Android emulator, an iOS simulator, or the web option shown by Expo.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Available Scripts
 
-## Join the community
+```bash
+npm start
+npm run android
+npm run ios
+npm run web
+npm run typecheck
+```
 
-Join our community of developers creating universal apps.
+## Project Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+quick-translate-app/
+  App.tsx
+  index.js
+  app.json
+  eas.json
+  assets/images/
+  components/
+  constants/
+  hooks/
+  scripts/
+```
+
+## Privacy / Credentials Note
+
+No environment variables are required by default. The current translation flow uses the public MyMemory translated.net endpoint directly from the client and does not include private API keys.
+
+Do not commit API keys, access tokens, passwords, keystores, service account files, or private environment files. Use `.env.example` for placeholder names only if future features need configuration.
+
+## Android Publishing
+
+`ANDROID_PUBLISH_GUIDE.md` contains a generic Expo / EAS Android publishing checklist. Review `app.json` and store assets before publishing your own app.
+
+## License
+
+This project is released under the MIT License. See `LICENSE` for details.

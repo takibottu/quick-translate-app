@@ -5,6 +5,7 @@ node_modules/
 
 # Expo
 .expo/
+.expo-shared/
 dist/
 web-build/
 expo-env.d.ts
@@ -25,18 +26,43 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+pnpm-debug.*
 
 # macOS
 .DS_Store
 *.pem
 
 # local env files
+.env
+.env.*
 .env*.local
+!.env.example
+
+# secrets and credentials
+credentials/
+*.credentials.json
+*credentials*.json
+*serviceAccount*.json
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# build and test output
+build/
+coverage/
+.nyc_output/
 
 # typescript
 *.tsbuildinfo
 
 app-example
+app.json.*
 
 # generated native folders
 /ios
